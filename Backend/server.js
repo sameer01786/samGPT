@@ -5,12 +5,16 @@ import mongoose from "mongoose";
 import chatRoutes from "./routes/chat.js";
 
 const app = express();
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
 app.use(express.json());
-app.use(cors());
+app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173" }));
 
 app.use("/api", chatRoutes);
+
+app.get("/health", (_req, res) => {
+    res.status(200).send("ok");
+});
 
 app.listen(PORT, () => {
     console.log(`server running on ${PORT}`);
